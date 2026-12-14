@@ -25,7 +25,9 @@
       <el-table-column prop="ip" label="IP" width="130" />
       <el-table-column prop="status_code" label="状态码" width="80" />
       <el-table-column prop="detail" label="详情" min-width="150" show-overflow-tooltip />
-      <el-table-column prop="create_time" label="时间" width="170" />
+      <el-table-column prop="create_time" label="时间" width="170">
+        <template #default="{ row }">{{ formatDateTime(row.create_time) }}</template>
+      </el-table-column>
     </el-table>
 
     <el-pagination
@@ -50,6 +52,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { listAuditLogs, getAuditStats } from '@/api/audit'
 import type { AuditLog } from '@/types'
 

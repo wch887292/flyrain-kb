@@ -12,7 +12,8 @@ export default defineConfig({
   server: {
     port: 3000,
     proxy: {
-      '/api': {
+      // 用正则精确匹配 /api/ 前缀，避免把前端路由 /api-keys 也代理到后端
+      '^/api/': {
         target: 'http://127.0.0.1:8000',
         changeOrigin: true
       }

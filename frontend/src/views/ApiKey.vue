@@ -25,8 +25,12 @@
         </template>
       </el-table-column>
       <el-table-column prop="call_count" label="调用次数" width="100" align="center" />
-      <el-table-column prop="last_used_at" label="最后使用" width="170" />
-      <el-table-column prop="create_time" label="创建时间" width="170" />
+      <el-table-column prop="last_used_at" label="最后使用" width="170">
+        <template #default="{ row }">{{ formatDateTime(row.last_used_at) }}</template>
+      </el-table-column>
+      <el-table-column prop="create_time" label="创建时间" width="170">
+        <template #default="{ row }">{{ formatDateTime(row.create_time) }}</template>
+      </el-table-column>
       <el-table-column label="操作" width="150" align="center">
         <template #default="{ row }">
           <el-button link type="warning" @click="toggleKey(row)">
@@ -66,6 +70,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'
 import request from '@/api/request'

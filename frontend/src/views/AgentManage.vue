@@ -187,7 +187,9 @@
         <el-table-column prop="name" label="名称" width="140" />
         <el-table-column prop="description" label="说明" show-overflow-tooltip />
         <el-table-column prop="created_by" label="发布者" width="100" />
-        <el-table-column prop="create_time" label="发布时间" width="160" />
+        <el-table-column prop="create_time" label="发布时间" width="160">
+          <template #default="{ row }">{{ formatDateTime(row.create_time) }}</template>
+        </el-table-column>
         <el-table-column label="操作" width="140">
           <template #default="{ row }">
             <el-button v-if="!row.is_current" link type="primary" @click="rollback(row)">回滚</el-button>
@@ -221,6 +223,7 @@
 
 <script setup lang="ts">
 import { onMounted, reactive, ref, computed } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus } from '@element-plus/icons-vue'

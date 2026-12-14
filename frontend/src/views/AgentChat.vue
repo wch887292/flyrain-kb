@@ -25,7 +25,7 @@
           class="conv-item" :class="{ active: currentSessionId === c.session_id }"
           @click="selectConversation(c)">
           <div class="conv-title">{{ c.title }}</div>
-          <div class="conv-time">{{ c.update_time }}</div>
+          <div class="conv-time">{{ formatDateTime(c.update_time) }}</div>
         </div>
         <el-empty v-if="!conversations.length" description="暂无历史会话" :image-size="40" />
       </div>
@@ -131,6 +131,7 @@
 
 <script setup lang="ts">
 import { ref, onMounted, nextTick, computed } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { useRoute } from 'vue-router'
 import { ElMessage } from 'element-plus'
 import { Plus, ArrowRight, ArrowDown, Tools, Check, Loading, Upload } from '@element-plus/icons-vue'

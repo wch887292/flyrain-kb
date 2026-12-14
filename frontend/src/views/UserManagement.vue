@@ -16,7 +16,9 @@
         </template>
       </el-table-column>
       <el-table-column prop="tenant" label="租户" />
-      <el-table-column prop="create_time" label="创建时间" width="180" />
+      <el-table-column prop="create_time" label="创建时间" width="180">
+        <template #default="{ row }">{{ formatDateTime(row.create_time) }}</template>
+      </el-table-column>
       <el-table-column label="操作" width="200">
         <template #default="{ row }">
           <el-button link type="primary" :disabled="row.id === currentUser.id"
@@ -80,6 +82,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, reactive, ref } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { ElMessage } from 'element-plus'
 import { listUsers, createUser, updateUser, deleteUser } from '@/api/user'
 import { ROLE_LABELS } from '@/types'

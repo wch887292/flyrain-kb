@@ -98,7 +98,9 @@
       <div class="executions-section" v-if="executions.length">
         <h4>最近执行记录</h4>
         <el-table :data="executions" size="small" max-height="300">
-          <el-table-column prop="create_time" label="时间" width="170" />
+          <el-table-column prop="create_time" label="时间" width="170">
+            <template #default="{ row }">{{ formatDateTime(row.create_time) }}</template>
+          </el-table-column>
           <el-table-column prop="input_text" label="输入" show-overflow-tooltip />
           <el-table-column prop="status" label="状态" width="80" align="center">
             <template #default="{ row }">
@@ -157,6 +159,7 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Plus, VideoPlay } from '@element-plus/icons-vue'

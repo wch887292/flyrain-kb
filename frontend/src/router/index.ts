@@ -139,4 +139,11 @@ router.beforeEach(async (to, _from, next) => {
   next()
 })
 
+const APP_TITLE = 'FHZSK 智能知识库'
+
+router.afterEach((to) => {
+  const pageTitle = to.meta.title as string | undefined
+  document.title = pageTitle ? `${pageTitle} · ${APP_TITLE}` : APP_TITLE
+})
+
 export default router

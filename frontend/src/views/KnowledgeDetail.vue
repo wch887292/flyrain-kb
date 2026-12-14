@@ -130,7 +130,9 @@
         </el-table-column>
         <el-table-column prop="char_count" label="字符数" width="100" align="center" />
         <el-table-column prop="uploader" label="上传者" width="120" />
-        <el-table-column prop="create_time" label="上传时间" width="170" />
+        <el-table-column prop="create_time" label="上传时间" width="170">
+          <template #default="{ row }">{{ formatDateTime(row.create_time) }}</template>
+        </el-table-column>
         <el-table-column prop="remark" label="备注" show-overflow-tooltip />
         <el-table-column label="操作" width="100" align="center">
           <template #default="{ row }">
@@ -147,6 +149,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
+import { formatDateTime } from '@/utils/format'
 import { useRoute } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Lock } from '@element-plus/icons-vue'

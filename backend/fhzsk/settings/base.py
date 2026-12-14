@@ -50,6 +50,12 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = 'fhzsk.urls'
 
+# 本地化：中文 + 北京时间（Django 默认是 en-us / America/Chicago）
+LANGUAGE_CODE = 'zh-hans'
+TIME_ZONE = 'Asia/Shanghai'
+USE_I18N = True
+USE_TZ = True
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',

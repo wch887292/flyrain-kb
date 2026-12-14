@@ -102,9 +102,9 @@ class ApiKeyViewSet(viewsets.ModelViewSet):
         return ok([{
             'id': k.id, 'name': k.name, 'key_prefix': k.key_prefix,
             'status': k.status, 'call_count': k.call_count,
-            'last_used_at': k.last_used_at.strftime('%Y-%m-%d %H:%M:%S') if k.last_used_at else None,
-            'expires_at': k.expires_at.strftime('%Y-%m-%d %H:%M:%S') if k.expires_at else None,
-            'create_time': k.create_time.strftime('%Y-%m-%d %H:%M:%S'),
+            'last_used_at': k.last_used_at.isoformat() if k.last_used_at else None,
+            'expires_at': k.expires_at.isoformat() if k.expires_at else None,
+            'create_time': k.create_time.isoformat(),
         } for k in qs])
 
     def create(self, request, *args, **kwargs):
