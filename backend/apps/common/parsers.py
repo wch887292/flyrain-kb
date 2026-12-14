@@ -70,7 +70,10 @@ def parse_file(file_path: str) -> List[Dict]:
 def _parse_pdf(file_path: str) -> List[Dict]:
     """PDF 解析：优先 pymupdf（文本+图片），回退 pypdf（纯文本）。"""
     try:
-        import fitz  # pymupdf
+        try:
+            import pymupdf as fitz  # PyMuPDF >= 1.24 的新入口名
+        except ImportError:  # 兼容旧版本
+            import fitz
         doc = fitz.open(file_path)
         results = []
         for page_no, page in enumerate(doc, start=1):
