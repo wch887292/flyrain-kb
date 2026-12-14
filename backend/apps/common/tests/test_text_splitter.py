@@ -31,11 +31,16 @@ class TestTextSplitter(SimpleTestCase):
         self.assertIn("第一段内容", combined)
 
     def test_chinese_punctuation_splitting(self):
-        splitter = TextSplitter(chunk_size=30, chunk_overlap=0,
+        # chunk_size 需小于整段长度才会触发切分：4 句共 20 字符，取 12
+        splitter = TextSplitter(chunk_size=12, chunk_overlap=0,
                                  separators=["\n\n", "\n", "。", "；", " "])
         text = "第一句话。第二句话。第三句话。第四句话。"
         chunks = splitter.split_text(text)
         self.assertGreaterEqual(len(chunks), 2)
+        # 内容不得丢失
+        self.assertEqual("".join(chunks), text)
+        for c in chunks:
+            self.assertLessEqual(len(c), 12)
 
     def test_separator_fallback_to_char_split(self):
         splitter = TextSplitter(chunk_size=10, chunk_overlap=0, separators=[""])

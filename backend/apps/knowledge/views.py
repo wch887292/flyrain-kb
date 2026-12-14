@@ -3,12 +3,14 @@ import json
 import shutil
 
 from django.db import models
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets, status
 from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 from django.conf import settings
 from django.http import HttpResponse
 
+from apps.common.schema import ApiEnvelopeSerializer
 from apps.common.utils import get_request_tenant, ok, fail
 from apps.common.rbac import RoleRequiredMixin, ROLE_ADMIN, ROLE_EDITOR
 from apps.knowledge.models import KnowledgeBase, Document, Paragraph, DocumentVersion
@@ -313,6 +315,7 @@ class DocumentViewSet(viewsets.ReadOnlyModelViewSet):
         return ok({'inherit_kb': True}, message='已恢复继承知识库权限')
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 def search_view(request):
     kb_id = request.data.get('kb_id')

@@ -132,6 +132,7 @@
 <script setup lang="ts">
 import { ref, onMounted, nextTick, computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import { Plus, ArrowRight, ArrowDown, Tools, Check, Loading, Upload } from '@element-plus/icons-vue'
 import {
   listAgents, listAgentConversations, getAgentHistory, agentChat,
@@ -150,7 +151,7 @@ const messagesRef = ref<HTMLElement>()
 
 // 流式状态
 const currentReasoning = ref('')
-const currentToolCall = ref<{ tool: string; input: string } | null>(null)
+const currentToolCall = ref<{ tool: string; input: string; code?: boolean } | null>(null)
 const currentAnswer = ref('')
 const toolCalls = ref<any[]>([])
 
@@ -296,8 +297,8 @@ async function send() {
           if (evt.type === 'reasoning') {
             currentReasoning.value += evt.content
           } else if (evt.type === 'tool_call') {
-            currentToolCall.value = { tool: evt.tool, input: evt.input }
-            toolCalls.value.push({ tool: evt.tool, input: evt.input })
+            currentToolCall.value = { tool: evt.tool, input: evt.input, code: evt.code }
+            toolCalls.value.push({ tool: evt.tool, input: evt.input, code: evt.code })
           } else if (evt.type === 'tool_result') {
             // 工具结果作为独立消息
             messages.value.push({

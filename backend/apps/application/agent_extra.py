@@ -6,12 +6,14 @@ from typing import Dict
 
 from django.http import FileResponse, Http404
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework import viewsets, serializers
 from rest_framework.decorators import api_view, permission_classes, action
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework.parsers import MultiPartParser, FormParser
 
+from apps.common.schema import ApiEnvelopeSerializer
 from apps.common.utils import get_request_tenant, ok, fail
 from apps.common.rbac import RoleRequiredMixin, ROLE_ADMIN, ROLE_EDITOR
 from apps.application.models import (
@@ -87,6 +89,7 @@ class MCPServerViewSet(RoleRequiredMixin, viewsets.ModelViewSet):
 
 # ============ 文件上传 ============
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def upload_file(request):
@@ -139,6 +142,7 @@ def upload_file(request):
     })
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def list_files(request):
@@ -159,6 +163,7 @@ def list_files(request):
 
 # ============ 评价优化 ============
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def evaluate(request):
@@ -188,6 +193,7 @@ def evaluate(request):
     })
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def list_evaluations(request):
@@ -203,6 +209,7 @@ def list_evaluations(request):
     } for e in evals])
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def apply_evaluation(request):
@@ -223,6 +230,7 @@ def apply_evaluation(request):
 
 # ============ 分享发布 ============
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def share_agent(request):
@@ -251,6 +259,7 @@ def share_agent(request):
     })
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def get_shared_agent(request, share_code):
@@ -299,6 +308,7 @@ def _snapshot_agent_config(agent: Agent) -> Dict:
     }
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def publish_version(request):
@@ -343,6 +353,7 @@ def publish_version(request):
     })
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def list_versions(request):
@@ -359,6 +370,7 @@ def list_versions(request):
     } for v in versions])
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def rollback_version(request):
@@ -411,6 +423,7 @@ def rollback_version(request):
     })
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def compare_versions(request):
@@ -451,6 +464,7 @@ def compare_versions(request):
 
 # ============ 沙箱状态 ============
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def sandbox_status(request):

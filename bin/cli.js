@@ -3,7 +3,7 @@
  * fhzsk CLI — FHZSK一键脚手架与部署工具
  *
  * 公司：晋江市FHZSK科技企业管理有限公司
- * 中心：飞扬企源研发中心
+ * 中心：飞扬研发中心
  * 负责人：吴赐虹
  */
 'use strict'
@@ -207,7 +207,7 @@ ${C.bold}快速开始${C.reset}
   ${C.cyan}cd my-kb${C.reset}   ${C.dim}# 编辑 backend/.env 填模型密钥${C.reset}
   ${C.cyan}fhzsk up${C.reset}
 
-${C.dim}晋江市FHZSK科技企业管理有限公司 · 飞扬企源研发中心 · 负责人：吴赐虹${C.reset}
+${C.dim}晋江市FHZSK科技企业管理有限公司 · 飞扬研发中心 · 负责人：吴赐虹${C.reset}
 `)
 }
 

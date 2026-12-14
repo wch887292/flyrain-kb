@@ -32,6 +32,18 @@ class TextSplitter:
             ]
 
         pieces = text.split(sep)
+
+        # 分隔符在文本中不存在：跳过它，直接尝试下一个分隔符，
+        # 避免把该分隔符凭空拼接进结果污染内容。
+        if len(pieces) == 1:
+            if not rest or rest[0] == "":
+                # 已无更细分隔符，按字符硬切
+                return [
+                    text[i:i + self.chunk_size]
+                    for i in range(0, len(text), max(1, self.chunk_size - self.chunk_overlap))
+                ]
+            return self._split(text, rest)
+
         # 用分隔符重新拼回，保持分隔符
         merged = []
         buf = ""

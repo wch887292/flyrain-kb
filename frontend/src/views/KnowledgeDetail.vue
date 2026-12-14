@@ -76,7 +76,7 @@
         <el-table-column prop="nickname" label="昵称" />
         <el-table-column prop="role" label="角色" width="100">
           <template #default="{ row }">
-            <el-tag size="small">{{ { admin: '管理员', editor: '维护', user: '用户' }[row.role] || row.role }}</el-tag>
+            <el-tag size="small">{{ ({ admin: '管理员', editor: '维护', user: '用户' } as Record<string, string>)[row.role] || row.role }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="80" align="center">
@@ -106,7 +106,7 @@
         <el-table-column prop="nickname" label="昵称" />
         <el-table-column prop="role" label="角色" width="100">
           <template #default="{ row }">
-            <el-tag size="small">{{ { admin: '管理员', editor: '维护', user: '用户' }[row.role] || row.role }}</el-tag>
+            <el-tag size="small">{{ ({ admin: '管理员', editor: '维护', user: '用户' } as Record<string, string>)[row.role] || row.role }}</el-tag>
           </template>
         </el-table-column>
         <el-table-column label="操作" width="80" align="center">

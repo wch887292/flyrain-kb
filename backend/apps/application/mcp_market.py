@@ -1,8 +1,10 @@
 """MCP 工具市场：预设常用 MCP 服务器模板，一键添加。"""
+from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from apps.common.schema import ApiEnvelopeSerializer
 from apps.common.utils import get_request_tenant, ok, fail
 from apps.application.models import MCPServer
 
@@ -168,6 +170,7 @@ MCP_TEMPLATES = [
 ]
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def list_mcp_templates(request):
@@ -181,6 +184,7 @@ def list_mcp_templates(request):
     return ok({'categories': categories, 'templates': templates})
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def add_mcp_from_template(request):

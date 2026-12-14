@@ -133,9 +133,9 @@
           <el-switch v-model="form.enable_code_interpreter" />
           <span style="margin-left:8px;font-size:12px;color:#9ca3af">开启后智能体可执行 Python 代码进行计算、数据分析和图表生成</span>
         </el-form-item>
-        <el-form-item label="飞虹Code编程引擎">
+        <el-form-item label="虹启智Code编程引擎">
           <el-switch v-model="form.enable_fhcode" />
-          <span style="margin-left:8px;font-size:12px;color:#9ca3af">开启后智能体可调用底层飞虹 Code 引擎完成真实工程级编程：编写/修改多文件代码、运行命令、排查修复 bug（需后台配置 FHCODE_TOKEN）</span>
+          <span style="margin-left:8px;font-size:12px;color:#9ca3af">开启后智能体可调用底层虹启智 Code 引擎完成真实工程级编程：编写/修改多文件代码、运行命令、排查修复 bug（需后台配置 FHCODE_TOKEN）</span>
         </el-form-item>
         <el-form-item label="自动优化">
           <el-switch v-model="form.enable_auto_optimize" />

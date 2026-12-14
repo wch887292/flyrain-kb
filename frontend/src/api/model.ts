@@ -11,6 +11,7 @@ export interface ModelProvider {
   dimensions: number
   price_input_per_1m: number
   price_output_per_1m: number
+  supports_vision: boolean
   is_default: boolean
   create_time: string
 }

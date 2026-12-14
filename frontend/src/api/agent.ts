@@ -11,6 +11,8 @@ export interface Agent {
   kb_names?: string[]
   tool_ids?: number[]
   tool_names?: string[]
+  mcp_server_ids?: number[]
+  sub_agent_ids?: number[]
   temperature: number
   max_tokens: number
   max_iterations: number
@@ -19,6 +21,9 @@ export interface Agent {
   enable_reasoning: boolean
   enable_code_interpreter?: boolean
   enable_fhcode?: boolean
+  enable_auto_optimize?: boolean
+  is_public?: boolean
+  share_code?: string
   is_active: boolean
   create_time: string
   update_time: string

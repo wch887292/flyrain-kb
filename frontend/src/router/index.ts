@@ -113,7 +113,12 @@ const router = createRouter({
 router.beforeEach(async (to, _from, next) => {
   const token = localStorage.getItem('access_token')
   if (to.path === '/login') {
-    return next(token ? '/' : undefined)
+    if (token) {
+      next('/')
+      return
+    }
+    next()
+    return
   }
   if (to.meta.requiresAuth && !token) {
     return next('/login')

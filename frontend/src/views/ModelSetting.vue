@@ -79,8 +79,8 @@
 <script setup lang="ts">
 import { onMounted, reactive, ref } from 'vue'
 import { ElMessage } from 'element-plus'
-import { listProviders, createProvider, testProviderById } from '@/api/chat'
-import type { ModelProvider } from '@/types'
+import { listProviders, createProvider, testProviderById } from '@/api/model'
+import type { ModelProvider } from '@/api/model'
 
 const list = ref<ModelProvider[]>([])
 const dialog = ref(false)

@@ -15,7 +15,7 @@
             <div class="wf-desc">{{ wf.desc || '暂无描述' }}</div>
             <div class="wf-meta">
               <el-tag size="small" :type="wf.status === 'active' ? 'success' : 'info'">
-                {{ { draft: '草稿', active: '启用', archived: '归档' }[wf.status] }}
+                {{ ({ draft: '草稿', active: '启用', archived: '归档' } as Record<string, string>)[wf.status] }}
               </el-tag>
               <span>{{ wf.step_count || 0 }} 个步骤</span>
             </div>
@@ -33,7 +33,7 @@
         <el-button @click="backToList">返回</el-button>
         <el-input v-model="currentWorkflow.name" style="width:240px" @change="saveWorkflow" />
         <el-tag :type="currentWorkflow.status === 'active' ? 'success' : 'info'">
-          {{ { draft: '草稿', active: '启用', archived: '归档' }[currentWorkflow.status] }}
+          {{ ({ draft: '草稿', active: '启用', archived: '归档' } as Record<string, string>)[currentWorkflow.status] }}
         </el-tag>
         <el-button type="success" @click="executeDialog = true">
           <el-icon><VideoPlay /></el-icon> 运行
@@ -59,7 +59,7 @@
             @dragover.prevent="onDragOver(idx)"
             @drop="onDrop(idx)"
             @dragend="onDragEnd"
-            :class="{ dragging: dragIndex === idx, drag-over: dragOverIndex === idx }">
+            :class="{ dragging: dragIndex === idx, 'drag-over': dragOverIndex === idx }">
             <div class="step-header">
               <span class="drag-handle">⋮⋮</span>
               <span class="step-order">步骤 {{ idx + 1 }}</span>

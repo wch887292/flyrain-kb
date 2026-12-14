@@ -6,10 +6,12 @@ import os
 
 from django.http import StreamingHttpResponse, HttpResponse
 from django.utils import timezone
+from drf_spectacular.utils import extend_schema
 from rest_framework.decorators import api_view, permission_classes
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
+from apps.common.schema import ApiEnvelopeSerializer
 from apps.application.models import Application
 from apps.chat.models import ChatMessage
 from apps.chat.serializers import ChatRequestSerializer, ChatHistorySerializer
@@ -58,6 +60,7 @@ def _format_context(refs):
     return "\n\n".join(lines)
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def chat(request):
@@ -108,6 +111,7 @@ def chat(request):
     return StreamingHttpResponse(generator(), content_type='text/event-stream')
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def history(request):
@@ -118,6 +122,7 @@ def history(request):
     return Response(ChatHistorySerializer(msgs, many=True).data)
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def export_session(request):
@@ -153,6 +158,7 @@ def export_session(request):
     return response
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def export_pdf(request):
@@ -214,6 +220,7 @@ def export_pdf(request):
         return fail(f'PDF 导出失败: {str(e)}', code=500)
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def session_list(request):
@@ -236,6 +243,7 @@ def session_list(request):
     return ok(result)
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['DELETE'])
 @permission_classes([IsAuthenticated])
 def session_delete(request):
@@ -248,6 +256,7 @@ def session_delete(request):
     return ok({'deleted': deleted}, message='会话已删除')
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def feedback(request):
@@ -267,6 +276,7 @@ def feedback(request):
     return ok({'message_id': msg_id, 'feedback': fb}, message='反馈已提交')
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def stats(request):

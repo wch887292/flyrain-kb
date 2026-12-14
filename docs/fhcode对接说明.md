@@ -1,17 +1,17 @@
-# MaxKB（flyrain-kb）↔ 飞虹 Code（fhcode）底层引擎对接说明
+# MaxKB（flyrain-kb）↔ 虹启智 Code（fhcode）底层引擎对接说明
 
 > 架构层次：**fhcode 为底层执行引擎**（沙箱 / RBAC / 审计 / 加密 / 任务编排），**MaxKB（flyrain-kb）与 WeKnora 为上层应用**。
 > 上层智能体通过本对接把「真实工程级编程任务」转发给 fhcode 沙箱执行。
 
 ## 一、对接能力
 
-在 flyrain-kb 后端 Agent 引擎中新增内置工具 **「飞虹Code编程引擎」**（工具名 `fhcode_engine`）：
+在 flyrain-kb 后端 Agent 引擎中新增内置工具 **「虹启智Code编程引擎」**（工具名 `fhcode_engine`）：
 
 - 启用后，智能体可调用底层 fhcode 完成：编写 / 修改 / 重构多文件代码、运行测试与构建、执行命令、排查修复 bug、操作工作区文件。
 - 与内置「代码执行（code_interpreter）」的分工：
   - `code_interpreter`：临时数学计算、数据分析、matplotlib 画图（无文件、无网络、受限）。
   - `fhcode_engine`：真实项目代码、文件操作、命令执行、工程级问题（隔离沙箱，完整能力）。
-- 智能体通过 ReAct 模式自行选择工具；工具仅在 Agent 勾选「飞虹Code编程引擎」且后台已配置 `FHCODE_TOKEN` 时注册。
+- 智能体通过 ReAct 模式自行选择工具；工具仅在 Agent 勾选「虹启智Code编程引擎」且后台已配置 `FHCODE_TOKEN` 时注册。
 
 ## 二、改动清单
 
@@ -22,15 +22,15 @@
 | `backend/apps/application/migrations/0012_agent_enable_fhcode.py` | **新建**。数据库迁移（AddField） |
 | `backend/apps/application/agent_engine.py` | 注册 `fhcode_engine` 工具、新增执行分支、系统提示词规则、异常处理 |
 | `backend/apps/application/agent_views.py` | `AgentSerializer` 暴露 `enable_fhcode`（同时补齐 `enable_code_interpreter`） |
-| `frontend/src/views/AgentManage.vue` | 智能体编辑表单新增「飞虹Code编程引擎」开关（含默认值 / 编辑回填） |
-| `frontend/src/views/AgentTemplate.vue` | 模板卡片与详情新增「飞虹Code引擎」标签 |
+| `frontend/src/views/AgentManage.vue` | 智能体编辑表单新增「虹启智Code编程引擎」开关（含默认值 / 编辑回填） |
+| `frontend/src/views/AgentTemplate.vue` | 模板卡片与详情新增「虹启智Code引擎」标签 |
 | `frontend/src/api/agent.ts` | `Agent` 类型补 `enable_code_interpreter?` / `enable_fhcode?` |
 | `backend/.env`、`backend/.env.example` | 新增 fhcode 对接配置段 |
 
 ## 三、配置项（backend/.env）
 
 ```dotenv
-# ---------- 飞虹 Code 底层引擎对接 ----------
+# ---------- 虹启智 Code 底层引擎对接 ----------
 FHCODE_BASE_URL=http://127.0.0.1:8080      # fhcode 服务地址
 FHCODE_TOKEN=<与 fhcode 侧 FH_WEB_TOKEN 一致>
 FHCODE_SIGN_SECRET=<与 fhcode 侧 FH_SIGN_SECRET 一致>   # 写请求签名密钥
@@ -61,7 +61,7 @@ FHCODE_AGENT_TYPE=write-code                # 默认智能体类型（可选）
    npm install
    npm run build
    ```
-6. 在「智能体管理 → 编辑」中打开「飞虹Code编程引擎」开关，保存即可。
+6. 在「智能体管理 → 编辑」中打开「虹启智Code编程引擎」开关，保存即可。
 
 ## 五、已验证项（2026-09-18）
 

@@ -15,11 +15,11 @@
         <div v-if="m.role === 'assistant' && m.id" class="feedback-bar">
           <el-button link size="small" :class="{ active: m.feedback === 'like' }"
             @click="submitFeedback(m, 'like')">
-            <el-icon><ThumbUp /></el-icon> 有用
+            <el-icon><Select /></el-icon> 有用
           </el-button>
           <el-button link size="small" :class="{ active: m.feedback === 'dislike' }"
             @click="submitFeedback(m, 'dislike')">
-            <el-icon><ThumbDown /></el-icon> 无用
+            <el-icon><CloseBold /></el-icon> 无用
           </el-button>
         </div>
       </div>
@@ -36,7 +36,7 @@
 <script setup lang="ts">
 import { nextTick, ref, watch } from 'vue'
 import { ElMessage } from 'element-plus'
-import { Document, ThumbUp, ThumbDown } from '@element-plus/icons-vue'
+import { Document, Select, CloseBold } from '@element-plus/icons-vue'
 import { chatStream, listHistory, submitFeedback as apiFeedback } from '@/api/chat'
 
 const props = defineProps<{ appId: number; sessionId?: string }>()

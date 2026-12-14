@@ -25,7 +25,7 @@
               <span>{{ s.msg_count }} 条</span>
               <span>{{ formatTime(s.last_time) }}</span>
             </div>
-            <el-dropdown trigger="click" @command="(cmd) => onExport(cmd, s.session_id)"
+            <el-dropdown trigger="click" @command="(cmd: string) => onExport(cmd, s.session_id)"
               @click.stop>
               <el-button class="export-btn" link type="primary" title="导出">
                 <el-icon><Download /></el-icon>

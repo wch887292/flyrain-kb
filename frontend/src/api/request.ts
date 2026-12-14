@@ -1,12 +1,12 @@
-import axios from 'axios'
+import axios, { type AxiosRequestConfig } from 'axios'
 import { ElMessage } from 'element-plus'
 
-const request = axios.create({
+const instance = axios.create({
   baseURL: import.meta.env.VITE_API_PREFIX || '/api',
   timeout: 30000
 })
 
-request.interceptors.request.use((config) => {
+instance.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
@@ -14,7 +14,7 @@ request.interceptors.request.use((config) => {
   return config
 })
 
-request.interceptors.response.use(
+instance.interceptors.response.use(
   (resp) => {
     const data = resp.data
     // 统一结构 {code, message, data}
@@ -38,4 +38,21 @@ request.interceptors.response.use(
   }
 )
 
+/**
+ * 响应拦截器已把 {code, message, data} 解包成 data 本身，
+ * 因此对外暴露的方法实际返回的是业务数据，而非 AxiosResponse。
+ * 这里重写类型，避免调用方误用 resp.data。
+ */
+interface UnwrappedRequest {
+  get<T = any>(url: string, config?: AxiosRequestConfig): Promise<T>
+  post<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T>
+  put<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T>
+  patch<T = any>(url: string, data?: any, config?: AxiosRequestConfig): Promise<T>
+  delete<T = any>(url: string, config?: AxiosRequestConfig): Promise<T>
+  request<T = any>(config: AxiosRequestConfig): Promise<T>
+}
+
+const request = instance as unknown as UnwrappedRequest
+
 export default request
+

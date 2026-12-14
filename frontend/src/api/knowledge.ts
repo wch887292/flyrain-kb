@@ -1,5 +1,5 @@
 import request from './request'
-import type { KnowledgeBase, DocumentItem, SearchResult } from '@/types'
+import type { KnowledgeBase, DocumentItem, SearchResult, Paragraph } from '@/types'
 
 export function listBases() {
   return request.get<KnowledgeBase[]>('/knowledge/bases/')

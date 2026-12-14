@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework import status, viewsets
 from rest_framework.decorators import api_view, permission_classes, action
 from rest_framework.exceptions import ValidationError
@@ -5,6 +6,7 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
 
+from apps.common.schema import ApiEnvelopeSerializer
 from apps.common.rbac import RoleRequiredMixin, ROLE_ADMIN
 from apps.common.utils import get_request_tenant, ok, fail
 from apps.users.serializers import (
@@ -19,6 +21,7 @@ class LoginView(TokenObtainPairView):
     permission_classes = [AllowAny]
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([AllowAny])
 def register(request):
@@ -28,12 +31,14 @@ def register(request):
     return Response(UserSerializer(user).data, status=status.HTTP_201_CREATED)
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['GET'])
 @permission_classes([IsAuthenticated])
 def profile(request):
     return Response(UserSerializer(request.user).data)
 
 
+@extend_schema(responses=ApiEnvelopeSerializer)
 @api_view(['POST'])
 @permission_classes([IsAuthenticated])
 def change_password(request):
